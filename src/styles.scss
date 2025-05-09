@@ -1,0 +1,21 @@
+/* You can add global styles to this file, and also import other style files */
+.boxShadow {
+    border-radius: 10px;
+    padding: 22px 26px !important;
+    // margin-bottom: 10px !important;
+    width: 100%;
+    // height: 100%;
+    background-color: #fff;
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1),
+        -3px -3px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+.btnBgColor {
+    background-color: black;
+    color: #fff;
+    border-radius: 6px;
+    min-width: 6rem;
+    min-height: 2.4rem;
+    box-shadow: 4px 4px 10px #a79d9d
+}

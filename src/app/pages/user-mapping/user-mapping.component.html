@@ -1,0 +1,109 @@
+<div class="container-fluid p-0 m-0" [formGroup]="UserRoles">
+    <div class=" boxShadow pt-3">
+        <div class="card flex justify-center mt-3"> 
+            <p-fieldset legend="User Role Assign" [toggleable]="true" [collapsed]="addUserMappingFieldSetCollapsed">
+                <div class="row">
+                    <div class="col-md-4 mb-3 form-group">
+                        <label for="startdate" class="form-label"><strong>Project Name</strong> <span
+                                class="text-danger"><b>*</b></span></label>
+
+                        <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                            placeholder="Enter Details">
+                    </div>
+
+                    <div class="col-md-4 mb-3 form-group">
+                        <label for="startdate" class="form-label"><strong>User Name</strong> <span
+                                class="text-danger"><b>*</b></span></label>
+
+                        <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                            placeholder="Enter Details">
+                    </div>
+                    <div class="col-md-4 mb-3 form-group">
+                        <label for="startdate" class="form-label"><strong>Email ID.</strong> <span
+                                class="text-danger"><b>*</b></span></label>
+
+                        <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                            placeholder="Enter Details">
+                    </div>
+                    <div class="col-md-4 mb-3 form-group">
+                        <label for="startdate" class="form-label"><strong>Mobile No.</strong> <span
+                                class="text-danger"><b>*</b></span></label>
+
+                        <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                            placeholder="Enter Details">
+                    </div>
+                    <div class="col-md-4 mb-3 form-group">
+                        <label for="startdate" class="form-label"><strong>Role Name</strong> <span
+                                class="text-danger"><b>*</b></span></label>
+
+                        <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                            placeholder="Enter Details">
+                    </div>
+                </div>
+            </p-fieldset>
+        </div>
+    </div>
+
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-12">
+
+                <p-table #dt1 [value]="allTowerDatas" dataKey="id" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]"
+                    [paginator]="true" [globalFilterFields]="['towerName', 'location', 'piRating', 'SiteHead']">
+
+                    <ng-template #caption>
+                        <div class="TableCaptionheader">
+                            <p-button label="Clear" [outlined]="true" icon="pi pi-filter-slash" (click)="clear(dt1)" />
+                            <p-iconfield iconPosition="left" class="ml-auto">
+                                <p-inputicon>
+                                    <i class="pi pi-search"></i>
+                                </p-inputicon>
+                                <input pInputText type="text"
+                                    (input)="dt1.filterGlobal($any($event.target).value , 'contains')"
+                                    placeholder="Search keyword" />
+                            </p-iconfield>
+                        </div>
+                    </ng-template>
+
+                    <ng-template #header>
+                        <tr>
+                            <th class="bgthead">User ID</th>
+                            <th class="bgthead">User Name</th>
+                            <th class="bgthead">Email ID</th>
+                            <th class="bgthead">Role</th>
+                            <th class="bgthead">Status</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-allTowerData>
+                        <tr>
+                            <td>{{allTowerData.towerName}}</td>
+                            <td>{{allTowerData.location}}</td>
+                            <td>{{allTowerData.piRating}}</td>
+                            <td>{{allTowerData.SiteHead}}</td>
+                            <td>
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        class="bi bi-eye-fill" viewBox="0 0 16 16">
+                                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0" />
+                                        <path
+                                            d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" />
+                                    </svg>
+                                </span>
+                                <!-- <span></span> -->
+                            </td>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template #emptymessage>
+                        <tr>
+                            <td colspan="7">No customers found.</td>
+                        </tr>
+                    </ng-template>
+
+                </p-table>
+
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+::ng-deep .p-fieldset-toggleable>.p-fieldset-legend:hover {
+    background: unset !important;
+}
+
+::ng-deep .p-fieldset-toggleable>.p-fieldset-legend {
+    position: relative !important;
+    top: -20px !important;
+    width: auto !important;
+}
+
+// ::ng-deep .p-fieldset-legend-label{
+//     color: #FB8500 !important;
+
+// }
+// ::ng-deep .p-button-outlined{
+//     border-color: #FB8500 !important;
+//     color: #FB8500 !important;
+// }
+// ::ng-deep .p-iconwrapper{
+//     color: #FB8500 !important;
+// }
+// ::ng-deep .p-fieldset{
+//     border:1px solid #FB8500 !important;
+// }
+
+::ng-deep .p-fieldset-toggleable>.p-fieldset-legend>.p-fieldset-toggle-button:hover {
+    background: #b0c5d8 !important;
+}
+
+::ng-deep .p-fieldset-toggleable>.p-fieldset-legend>.p-fieldset-toggle-button {
+    border: 1px solid #b0c5d8;
+    font-size: large;
+}
+
+.bgthead {
+    color: #fff;
+    // background-color: #FB8500;
+    background-color: black;
+}
+
+::ng-deep .p-datatable {
+    border: 1px solid #e2e8f0 !important;
+}
+
+::ng-deep .p-datatable-header {
+    background-color: #f7f7f7 !important;
+}
+
+
+:host ::ng-deep {
+    .p-progressbar {
+        height: .5rem;
+        background-color: #D8DADC;
+
+        .p-progressbar-value {
+            background-color: #607D8B;
+        }
+    }
+}
+
+.TableCaptionheader {
+    display: flex;
+    justify-content: space-between;
+}

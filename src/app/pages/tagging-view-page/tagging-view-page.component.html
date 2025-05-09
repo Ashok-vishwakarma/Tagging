@@ -1,0 +1,1289 @@
+<div class="container-fluid p-0 m-0" [formGroup]="TaggingDetails">
+    <div class=" boxShadow">
+
+        <div class="row" formGroupName="BookingDetails">
+            <div class="col-md-4 mb-3">
+                <div>
+                    <div>
+                        <label for="refugeFloor" class="form-label"> <strong>Booking Done</strong> <span
+                                class="text-danger"><b>*</b></span></label>
+                    </div>
+                    <label for="BookingYes">yes
+                        <input type="radio" name="BookingStatus" id="BookingYes" value="Yes"
+                            formControlName="BookingStatus" (change)="TaggingViewPageCondition('Booking')">
+                    </label>
+                    <label for="BookingNo">No
+                        <input type="radio" name="BookingStatus" id="BookingNo" value="No"
+                            formControlName="BookingStatus" (change)="TaggingViewPageCondition('Booking')">
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label for="exampleInputEmail1" class="form-label"><strong>Type of Tagging Change</strong><span
+                        class="text-danger"><b>*</b></span></label><br>
+                <select class="custom-select form-control" (change)="TaggingViewPageCondition('Tagging')"
+                    formControlName="TaggingChnageTo">
+                    <option value="" disabled selected hidden>-- Select Role --</option>
+                    <option value="CP_GPL-CP">CP-GPL To CP</option>
+                    <option value="CP-CP">CP To CP</option>
+                    <option value="CP-Non_CP">CP To Non-CP</option>
+                    <option value="Non_CP-Cp">Non-CP To CP</option>
+                </select>
+            </div>
+
+
+            @if(FlagEmpanelledBrokerNameMatchFeild){
+            <div class="col-md-4 mb-3">
+                <div>
+                    <div>
+                        <label for="refugeFloor" class="form-label"> <strong>Does empanelled Broker account name match
+                                D4U
+                                Comment/CP-GPL Name ?</strong> <span class="text-danger"><b>*</b></span></label>
+                    </div>
+                    <label for="NameYes">yes
+                        <input type="radio" name="BrockerAccountNameMatchToD4U" id="NameYes" value="Yes"
+                            (change)="subFeildsOption('Yes')" formControlName="BrockerAccountNameMatchToD4U">
+                    </label>
+                    <label for="NameNo">No
+                        <input type="radio" name="BrockerAccountNameMatchToD4U" id="NameNo" value="No"
+                            (change)="subFeildsOption('No')" formControlName="BrockerAccountNameMatchToD4U">
+                    </label>
+                </div>
+            </div>
+
+            @if(FlagProprietorship){
+            <div class="col-md-4 mb-3">
+                <div>
+                    <div>
+                        <label for="refugeFloor" class="form-label"><strong>Is CP Firm a Proprietorship ?</strong><span
+                                class="text-danger"><b>*</b></span></label>
+                    </div>
+                    <label for="NameYes">yes
+                        <!-- <input type="radio" name="CPFirmProprietorship" id="NameYes" value="Yes"
+                            (change)="subFeildsViewPageOption('Proprietorship_YES')"
+                            formControlName="CPFirmProprietorship"> -->
+                        <input type="radio" name="CPFirmProprietorship" id="NameYes" value="Yes"
+                            formControlName="CPFirmProprietorship">
+                    </label>
+                    <label for="NameNo">No
+                        <input type="radio" name="CPFirmProprietorship" id="NameNo" value="No"
+                            formControlName="CPFirmProprietorship">
+                    </label>
+                </div>
+            </div>
+            }
+            }
+
+            @if(Flag_UnitNo){
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Unit No./Customer Ph.no.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            }
+            @if(Flag_EnquId){
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enq. ID/Customer Ph.no.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            }
+
+            @if(FlagReferral_LR){
+            <div class="col-md-4 mb-3">
+                <label for="exampleInputEmail1" class="form-label"><strong>Customer Type</strong><span
+                        class="text-danger"><b>*</b></span></label><br>
+                <select class="custom-select form-control" (change)="TaggingViewPageCondition('Tagging')"
+                    formControlName="CustomerType">
+                    <option value="" disabled selected hidden>-- Select Role --</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Loyalty/Repurchase">Loyalty/Repurchase</option>
+                </select>
+            </div>
+            }
+
+
+        </div>
+
+        <div class="mb-3 text-end">
+            <button (click)="activePage()">Next</button>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+    @if(Flag_Case1A_Booking){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enq. ID</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>CP-GPL Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for Tagging Change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Justification for late request</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+
+                <em><small>Only if request is raised 60 days after site visit</small></em>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry Page Snapshot</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+
+        </div>
+    </div>
+    }
+
+
+
+
+    @if(Flag_Case1A_Enq){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>CP-GPL Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for Tagging Change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Justification for late request</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+
+                <em><small>Only if request is raised 60 days after site visit</small></em>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry Page Snapshot</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+        </div>
+    </div>
+    }
+    
+    @if(Flag_Case1B_Booking_Enq){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enq. ID</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>CP-GPL Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for Tagging Change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Justification for late request</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+
+                <em><small>Only if request is raised 60 days after site visit</small></em>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry Page Snapshot</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Shopact/GST/Udyam Certificate</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+
+        </div>
+    </div>
+    }
+
+
+    @if(Flag_Case1C_Booking){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enq. ID</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>CP-GPL Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for Tagging Change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Justification for late request</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+
+                <em><small>Only if request is raised 60 days after site visit</small></em>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry Page Snapshot</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Shopact/GST/Udyam Certificate</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>NOC from other director OR FOS employment
+                        proof</strong>
+                    <span class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+
+        </div>
+    </div>
+    }
+
+
+    @if(Flag_Case1C_Enq){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <!-- <div class="col-md-4 mb-3 form-group">
+            <label for="startdate" class="form-label"><strong>Enq. ID</strong> <span
+                    class="text-danger"><b>*</b></span></label>
+
+            <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                placeholder="Enter Details">
+        </div> -->
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>CP-GPL Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for Tagging Change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Justification for late request</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details"></textarea>
+
+                <em><small>Only if request is raised 60 days after site visit</small></em>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry Page Snapshot</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Shopact/GST/Udyam Certificate</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>NOC from other director OR FOS employment
+                        proof</strong>
+                    <span class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+
+        </div>
+    </div>
+    }
+    @if(Flag_Case2A_Booking){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enq. ID/Phone No.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enq. ID of Booked Unit.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Account in above Enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Account in Booked Unit</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Contact in above Enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Contact in Booked Unit</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit Date in above Enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate" aria-describedby="startcondHelp">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Corresponding Site Visit Date</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate" aria-describedby="startcondHelp">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Primary Contact in above Enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate" aria-describedby="startcondHelp">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Applicants in above booking</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for tagging change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Upload supporting Document</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+        </div>
+    </div>
+    }
+    @if(Flag_Case2B_Enq){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit Date</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate" aria-describedby="startcondHelp">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for tagging change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Upload supporting Document</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+
+        </div>
+    </div>
+    }
+
+
+    @if(Flag_Case3A_Booking_Referral){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry ID on Phone No.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Account in above enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Contact in above enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit date in above Enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Primary Contact in above Enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry ID of booked unit</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Booking Through</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry type if above Booking </strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Applicants in above Booking </strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Walking Source of Referral </strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referrer Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referrer Project Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referrer Email Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referrer Phone/PAN Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referrer Campany</strong> <span
+                        class="text-danger"><b>*</b></span>
+                    <br><em>(In Employee Referral)</em></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for tagging change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Upload supporting Document</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+
+        </div>
+    </div>
+    }
+    @if(Flag_Case3A_Booking_Loylaty){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry ID on Phone No.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Account in above enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Contact in above enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit date in above Enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Primary Contact in above Enquiry</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry ID of booked unit</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Booking Through</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry type if above Booking </strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Applicants in above Booking </strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit Date in above Booking </strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Type of Repurchase</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Repurchase Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Repurchase Project Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Repurchase Email </strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Repurchase Phone/PAN Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for tagging change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Upload supporting Document</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+
+        </div>
+    </div>
+    }
+
+
+    @if(Flag_Case3A_Enq_Referral){
+    <div class="boxShadow mt-3">
+        <div class="row">
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit Date</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Booking Date</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Source</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Walking Source of Referral</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referral Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referral Project Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referral Email</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referral Phone/PAN</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Referral Company</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for tagging change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Upload supporting Document</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+        </div>
+    </div>
+    }
+
+
+    @if(Flag_Case3A_Enq_Loylaty){
+    <div class="boxShadow mt-3">
+        <div class="row">
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Account</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Broker Contact</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit Date</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Booking Date</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Source</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Walking Source of Referral</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Repurchaser Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Repurchaser Project Name</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Repurchaser Email</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Repurchaser Phone/PAN</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for tagging change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Upload supporting Document</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(Flag_Case4A_Booking){
+    <div class="boxShadow mt-3">
+        <div class="row">
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enq ID On Phone no.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enq ID of Booked Unit.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Enquiry type of above enquiry.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit Date in above Enquiry.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Primary Contact in above Enquiry.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Account in booked unit</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Broker Contact in booked unit</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Corresponding in site Visit date</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="date" class="form-control" id="startdate">
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Application in above booking</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for tagging change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Upload supporting Document</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+        </div>
+    </div>
+    }
+
+    @if(Flag_Case4A_Enq){
+    <div class="boxShadow mt-3">
+        <div class="row ">
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Current Enquiry type.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Site Visit Date.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Booking Date.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Account.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Recommended Broker Contact.</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="input" class="form-control" id="startdate" aria-describedby="startcondHelp"
+                    placeholder="Enter Details">
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Upload supporting Document</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <input type="file" class="form-control">
+
+            </div>
+
+            <div class="col-md-4 mb-3 form-group">
+                <label for="startdate" class="form-label"><strong>Reason for tagging change</strong> <span
+                        class="text-danger"><b>*</b></span></label>
+
+                <textarea rows="3" type="date" class="form-control" id="startdate"
+                    aria-describedby="startcondHelp"></textarea>
+            </div>
+        </div>
+    </div>
+    }
+
+</div>
