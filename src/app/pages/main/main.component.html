@@ -1,8 +1,7 @@
 <main class="outlet-body">
 
     <!-- Desktop -->
-    <div class="sidenav"
-        [ngClass]="{'appHeaderDesktopExpand': sidebarExpandedclass, 'appHeaderDesktopClose': !sidebarExpandedclass}">
+    <div class="sidenav"  [ngClass]="{'appHeaderDesktopExpand': sidebarExpandedclass, 'appHeaderDesktopClose': !sidebarExpandedclass}">
 
         <div class="hambergersection hambergerparent">
             <svg (click)="toggelesidenav()" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -18,11 +17,10 @@
                 <li [routerLink]="['../dashboard/Home']" routerLinkActive="active"
                     [routerLinkActiveOptions]="{exact: true}">
                     <div><i class="hambergersection">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                class="bi bi-bookmark-plus-fill" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd"
-                                    d="M2 15.5V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.74.439L8 13.069l-5.26 2.87A.5.5 0 0 1 2 15.5m6.5-11a.5.5 0 0 0-1 0V6H6a.5.5 0 0 0 0 1h1.5v1.5a.5.5 0 0 0 1 0V7H10a.5.5 0 0 0 0-1H8.5z" />
-                            </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-fill" viewBox="0 0 16 16">
+                            <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/>
+                            <path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/>
+                          </svg>
                         </i>
                         @if(sidebarExpandedclass){
                             <span>Dashboard</span>

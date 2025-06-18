@@ -1,4 +1,11 @@
-.logoimg{
+.logoimg {
     object-fit: contain;
     width: -webkit-fill-available;
+}
+
+.parentdashboard {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

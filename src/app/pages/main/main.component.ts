@@ -11,7 +11,7 @@ import { sharedSignal } from '../../cores/signals'
 })
 export class MainComponent implements OnInit, OnChanges {
 
-  sidebarExpandedclass: boolean = true;
+  sidebarExpandedclass: boolean = false;
   childclassforViewtagginglist: boolean = false
 
   constructor(private router: Router, private activaterouter: ActivatedRoute) {

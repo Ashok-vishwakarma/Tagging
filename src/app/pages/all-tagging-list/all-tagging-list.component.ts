@@ -6,6 +6,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { InputIconModule } from 'primeng/inputicon';
 import { IconFieldModule } from 'primeng/iconfield';
 import { RouterModule, Router } from '@angular/router';
+import { json } from 'stream/consumers';
 
 @Component({
   selector: 'app-all-tagging-list',
@@ -30,7 +31,12 @@ export class AllTaggingListComponent {
   ]
 
 
-  constructor(private router: Router) { }
+  constructor(private router: Router) {
+    debugger
+    window.addEventListener('online', (res: any) => {
+      console.log(JSON.parse(res) + "window online status")
+    })
+  }
 
   clear(table: Table) {
     table.clear();
@@ -38,7 +44,15 @@ export class AllTaggingListComponent {
   }
 
 
-  viewPagenevigate() {
+  EditpageNavigate() {
+    this.router.navigate(['../dashboard/view-tagging-data'], {
+      queryParams: {
+        id: 25
+      }
+    })
+  }
+
+  viewpagenavigate() {
     this.router.navigate(['../dashboard/view-tagging-data'], {
       queryParams: {
         id: 25
